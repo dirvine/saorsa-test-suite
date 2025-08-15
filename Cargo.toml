@@ -1,0 +1,76 @@
+[package]
+name = "saorsa-test-suite"
+version = "0.1.0"
+edition = "2024"
+authors = ["Saorsa Labs Limited <saorsalabs@gmail.com>"]
+license = "AGPL-3.0"
+description = "Comprehensive test suite for Saorsa Core P2P library with data integrity verification"
+repository = "https://github.com/dirvine/saorsa-test-suite-foundation"
+homepage = "https://github.com/dirvine/saorsa-test-suite-foundation"
+documentation = "https://docs.rs/saorsa-test-suite"
+readme = "README.md"
+keywords = ["p2p", "testing", "verification", "integrity", "saorsa-core"]
+categories = ["development-tools::testing", "network-programming"]
+
+[[bin]]
+name = "saorsa-test-suite"
+path = "src/main.rs"
+
+[dependencies]
+# Core P2P library
+saorsa-core = { git = "https://github.com/dirvine/saorsa-core-foundation.git", features = ["quantum-resistant"] }
+saorsa-mls = { git = "https://github.com/dirvine/saorsa-mls-foundation.git" }
+
+# Core dependencies
+tokio = { version = "1.35", features = ["full"] }
+tokio-stream = "0.1"
+anyhow = "1.0"
+tracing = "0.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.0", features = ["serde"] }
+
+# CLI and configuration
+clap = { version = "4.4", features = ["derive"] }
+dirs = "5.0"
+toml = "0.8"
+
+# Testing and verification
+sha2 = "0.10"
+hex = "0.4"
+rand = "0.8"
+ed25519-dalek = "2.1"
+x25519-dalek = "2.0"
+signature = "2.2"
+futures = "0.3"
+bincode = "1.3"
+blake3 = "1.5"
+chacha20poly1305 = "0.10"
+
+# Logging and reporting
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+colored = "2.0"
+indicatif = "0.17"
+
+# Remote management
+ssh2 = "0.9"
+tempfile = "3.10"
+
+# Data generation and validation
+fake = { version = "2.9", features = ["derive"] }
+proptest = "1.4"
+tokio-test = "0.4"
+async-trait = "0.1"
+criterion = { version = "0.5", features = ["html_reports"] }
+
+# Performance monitoring
+sysinfo = "0.30"
+
+# Additional dependencies
+shellexpand = "3.1"
+
+[features]
+default = ["data-verification", "remote-testing"]
+data-verification = []
+remote-testing = []
+stress-testing = []
