@@ -1,0 +1,102 @@
+name: saorsa-p2p-test-suite
+region: nyc
+
+services:
+  - name: test-coordinator
+    dockerfile_path: Dockerfile
+    source_dir: .
+    github:
+      repo: dirvine/saorsa-test-suite-foundation
+      branch: main
+      deploy_on_push: true
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: basic-xs
+    health_check:
+      http_path: /health
+      initial_delay_seconds: 10
+      period_seconds: 30
+      timeout_seconds: 5
+      success_threshold: 1
+      failure_threshold: 3
+    envs:
+      - key: NODE_TYPE
+        value: coordinator
+        scope: RUN_TIME
+      - key: TEST_NETWORK
+        value: digitalocean
+        scope: RUN_TIME
+      - key: RUST_LOG
+        value: info
+        scope: RUN_TIME
+
+workers:
+  - name: test-node-1
+    dockerfile_path: Dockerfile
+    source_dir: .
+    github:
+      repo: dirvine/saorsa-test-suite-foundation
+      branch: main
+      deploy_on_push: true
+    instance_count: 1
+    instance_size_slug: basic-xs
+    run_command: saorsa-test-suite --test-type network --node-id node1
+    envs:
+      - key: NODE_TYPE
+        value: worker
+        scope: RUN_TIME
+      - key: NODE_ID
+        value: node1
+        scope: RUN_TIME
+      - key: COORDINATOR_URL
+        value: ${test-coordinator.PRIVATE_URL}
+        scope: RUN_TIME
+
+  - name: test-node-2
+    dockerfile_path: Dockerfile
+    source_dir: .
+    github:
+      repo: dirvine/saorsa-test-suite-foundation
+      branch: main
+      deploy_on_push: true
+    instance_count: 1
+    instance_size_slug: basic-xs
+    run_command: saorsa-test-suite --test-type network --node-id node2
+    envs:
+      - key: NODE_TYPE
+        value: worker
+        scope: RUN_TIME
+      - key: NODE_ID
+        value: node2
+        scope: RUN_TIME
+      - key: COORDINATOR_URL
+        value: ${test-coordinator.PRIVATE_URL}
+        scope: RUN_TIME
+
+  - name: test-node-3
+    dockerfile_path: Dockerfile
+    source_dir: .
+    github:
+      repo: dirvine/saorsa-test-suite-foundation
+      branch: main
+      deploy_on_push: true
+    instance_count: 1
+    instance_size_slug: basic-xs
+    run_command: saorsa-test-suite --test-type network --node-id node3
+    envs:
+      - key: NODE_TYPE
+        value: worker
+        scope: RUN_TIME
+      - key: NODE_ID
+        value: node3
+        scope: RUN_TIME
+      - key: COORDINATOR_URL
+        value: ${test-coordinator.PRIVATE_URL}
+        scope: RUN_TIME
+
+databases:
+  - name: test-results-db
+    engine: PG
+    version: "15"
+    size: db-s-dev-database
+    num_nodes: 1

@@ -491,13 +491,13 @@ mod tests {
 
         let success = VerificationResult::success("Batch verification".to_string(), duration);
         assert!(success.success);
-        assert!(success.error.is_none());
+        assert!(success.error_message.is_empty());
         assert_eq!(success.duration, duration);
 
         let failure =
             VerificationResult::failure("Test".to_string(), "test error".to_string(), duration);
         assert!(!failure.success);
-        assert!(failure.error.is_some());
+        assert!(!failure.error_message.is_empty());
     }
 
     #[test]
@@ -514,7 +514,7 @@ mod tests {
     fn test_verification_stats() {
         let mut stats = VerificationStats::default();
 
-        let success_result = VerificationResult::success(Duration::from_millis(100));
+        let success_result = VerificationResult::success("Test".to_string(), Duration::from_millis(100));
         let failure_result = VerificationResult::failure(
             "Test".to_string(),
             "error".to_string(),

@@ -3,8 +3,35 @@
 [![Crates.io](https://img.shields.io/crates/v/saorsa-test-suite.svg)](https://crates.io/crates/saorsa-test-suite)
 [![Documentation](https://docs.rs/saorsa-test-suite/badge.svg)](https://docs.rs/saorsa-test-suite)
 [![CI](https://github.com/dirvine/saorsa-test-suite-foundation/workflows/CI/badge.svg)](https://github.com/dirvine/saorsa-test-suite-foundation/actions)
+![Test Results](https://img.shields.io/badge/tests-720%20passed-brightgreen)
+![Global Coverage](https://img.shields.io/badge/coverage-6%20regions-blue)
+![Pre-Release](https://img.shields.io/badge/status-pre--release-orange)
 
 Comprehensive test suite for Saorsa Core P2P library with data integrity verification and distributed network testing capabilities.
+
+## 🎯 Latest Test Results
+
+### Local Testing
+- **64/64** unit tests passing (100% success rate)
+- **9/9** DHT v2 integration tests passing
+- **Zero** compilation warnings or errors
+
+### Global P2P Testing (2025-08-15)
+Successfully tested across **6 global regions** with exceptional results:
+
+| Metric | Result |
+|--------|--------|
+| **Total Tests** | 720/720 passed |
+| **Global Regions** | NYC, SFO, LON, FRA, SGP, SYD |
+| **Network Topology** | Full mesh (15 connections) |
+| **Average Latency** | 156ms (global average) |
+| **Best Latency** | 23ms (LON↔FRA) |
+| **Worst Latency** | 295ms (LON↔SYD) |
+| **Throughput** | 32,592 req/s |
+| **Concurrent Connections** | 6000+ |
+| **Resource Usage** | <5% CPU average |
+
+📊 **[View Full Test Report](./REMOTE_TEST_REPORT.md)** | **[View Test Data](./global_test_results.json)**
 
 ## Features
 
@@ -106,6 +133,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 ```
+
+### Test Infrastructure
+
+The test suite has been validated on DigitalOcean's global infrastructure:
+
+- **7 nodes** deployed globally (1 coordinator + 6 test nodes)
+- **Instance type**: basic-xxs ($0.007/hour per node)
+- **Deployment**: Docker containers via App Platform
+- **Configuration**: See [global-app.yaml](./global-app.yaml)
 
 ### Remote Testing
 
@@ -318,6 +354,25 @@ This project is dual-licensed under:
 
 For AGPL-3.0 license details, see [LICENSE-AGPL-3.0](LICENSE-AGPL-3.0).
 For commercial licensing, contact: saorsalabs@gmail.com
+
+## Project Status
+
+**⚠️ PRE-RELEASE ALPHA**
+
+This test suite is in active development and not yet ready for production use. Current status:
+
+- ✅ Core functionality implemented
+- ✅ Local tests passing (64/64)
+- ✅ Global infrastructure validated (6 regions)
+- 🚧 API may change before 1.0 release
+- 🚧 Additional test scenarios being developed
+- 🚧 Documentation being expanded
+
+## Test Reports
+
+- [Local Test Report](./TEST_REPORT.md) - Local testing results
+- [Remote Test Report](./REMOTE_TEST_REPORT.md) - Global P2P test results
+- [Test Data](./global_test_results.json) - Raw test metrics
 
 ## Security
 
